@@ -1,0 +1,269 @@
+/* ===== STORE LOCATIONS PAGE (Gaya Website Rasmi KHATAM) ===== */
+.stores-section {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 60px 4% 90px;
+}
+
+.stores-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.stores-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 2.3rem;
+  font-weight: 500;
+  color: #1a1a1a;
+  margin: 0 0 8px 0;
+}
+
+.stores-subtitle {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.9rem;
+  color: #5c5852;
+  margin: 0;
+}
+
+/* Butang Filter Negeri */
+.stores-filter {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  background: none;
+  border: none;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #78716c;
+  cursor: pointer;
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  color: #1a1a1a;
+  border-bottom-color: #1a1a1a;
+}
+
+/* Grid 4 Lajur */
+.stores-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+/* Kad Lokasi */
+.store-card {
+  position: relative;
+  border: 1px solid #e5e2dc;
+  background-color: #ffffff;
+  height: 290px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.store-default {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.store-default h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+.store-address {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.78rem;
+  line-height: 1.65;
+  color: #5c5852;
+  margin: auto 0 12px 0;
+}
+
+.store-hours {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+/* Lapisan Hover (Auto Pop-up Gambar Kedai) */
+.store-hover {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.store-card:hover .store-hover {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.store-hover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.store-hover-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.05) 35%, rgba(0,0,0,0.75) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 20px;
+  color: #ffffff;
+}
+
+.store-hover-overlay h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 8px 0;
+  color: #ffffff;
+}
+
+.store-hover-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.78rem;
+}
+
+.store-hover-bottom a {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 500;
+}
+
+/* Responsif Tablet & Telefon */
+@media (max-width: 1024px) {
+  .stores-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .stores-grid { grid-template-columns: 1fr; }
+}
+
+/* ===== ANIMASI SCROLL REVEAL (ABOUT PAGE) ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* Kesan stagger supaya setiap baris 4 kad muncul berturut-turut */
+.stores-grid .store-card:nth-child(4n+1) { transition-delay: 0.05s; }
+.stores-grid .store-card:nth-child(4n+2) { transition-delay: 0.12s; }
+.stores-grid .store-card:nth-child(4n+3) { transition-delay: 0.19s; }
+.stores-grid .store-card:nth-child(4n+4) { transition-delay: 0.26s; }
+
+/* ===== FIX HIGH CONTRAST UNTUK STORES.HTML ===== */
+body.high-contrast .store-card {
+  background-color: #3b1e21 !important; /* Tukar kotak putih jadi Maroon gelap */
+  border: 1px solid #f5ebe0 !important; /* Border warna krim supaya kemas */
+}
+
+body.high-contrast .store-card h3,
+body.high-contrast .store-card p,
+body.high-contrast .store-card span,
+body.high-contrast .store-card a {
+  color: #f5ebe0 !important; /* Tulisan warna krim supaya jelas dibaca */
+}
+
+/* Butang filter negeri (Klang Valley, Johor, dll.) supaya lagi jelas */
+body.high-contrast .filter-btn,
+body.high-contrast .store-filters button {
+  color: #f5ebe0 !important;
+  border-color: #f5ebe0 !important;
+}
+
+body.high-contrast .filter-btn.active,
+body.high-contrast .store-filters button.active {
+  background-color: #f5ebe0 !important;
+  color: #240e10 !important;
+}
+
+/* ===== FIX RESPONSIF KHAS UNTUK STORES.HTML (TELEFON) ===== */
+@media (max-width: 768px) {
+  html, body {
+    overflow-x: hidden !important;
+    width: 100% !important;
+  }
+
+  /* Bar aksesibiliti penuh skrin & kemas */
+  .accessibility-bar {
+    width: 100% !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    padding: 8px 10px !important;
+    gap: 6px !important;
+  }
+
+  /* Navbar: Logo atas, menu bawah */
+  .navbar {
+    width: 100% !important;
+    flex-wrap: wrap !important;
+    justify-content: space-between !important;
+    padding: 12px 16px !important;
+  }
+
+  .nav-links {
+    order: 3 !important;
+    width: 100% !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 8px 12px !important;
+    margin-top: 8px !important;
+    padding-top: 8px !important;
+    border-top: 1px solid #ece8e3 !important;
+  }
+
+  .nav-links a {
+    font-size: 0.72rem !important;
+    white-space: nowrap !important;
+  }
+
+  /* Bahagian Our Boutiques & Kad */
+  .stores-section {
+    padding: 30px 16px 60px !important;
+    width: 100% !important;
+  }
+
+  .stores-grid {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+
+  .store-card {
+    width: 100% !important;
+  }
+}
