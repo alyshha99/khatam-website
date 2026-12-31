@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Store Locations — KHATAM</title>
+  <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/stores.css">
+</head>
+<body>
+
+  <!-- BAR AKSESIBILITI -->
+  <div class="accessibility-bar">
+    <span>Accessibility:</span>
+    <button onclick="resizeText(1)" title="Increase Font Size">A+</button>
+    <button onclick="resizeText(-1)" title="Decrease Font Size">A-</button>
+    <button onclick="toggleContrast()" title="Toggle High Contrast">High Contrast</button>
+    <button onclick="toggleTextOnly()" title="Toggle Text-Only Mode">Text Only</button>
+  </div>
+
+  <!-- HEADER & NAVBAR -->
+  <header class="navbar">
+    <a href="index.html" class="brand-logo">
+      <img src="images/logo-khatam.png" alt="KHATAM Logo" style="height: 44px; width: auto; display: block;">
+      <span>KHATAM<sup>®</sup></span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="about.html">ABOUT US</a>
+      <a href="stores.html" style="text-decoration: underline;">STORE LOCATIONS</a>
+      <a href="career.html">CAREER</a>
+      <a href="experience.html">EXPERIENCE</a>
+      <a href="contact.html">CONTACT US</a>
+    </nav>
+
+    <div class="nav-icons">
+      <button onclick="toggleSearch()" aria-label="Search" title="Search Site">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+ <!-- KOTAK CARIAN -->
+  <div id="searchBar" class="search-drawer hidden">
+    <div class="search-box-wrap">
+      <input type="text" id="searchInput" placeholder="Search pages, stores, career, services..." onkeyup="globalSearch()" />
+      <div id="searchResults" class="search-results hidden"></div>
+    </div>
+    <button onclick="toggleSearch()">✕</button>
+  </div>
+
+  <!-- KANDUNGAN UTAMA: OUR BOUTIQUES -->
+  <section class="stores-section">
+    <div class="stores-header reveal">
+      <div>
+        <h1 class="stores-title">Our Boutiques</h1>
+        <p class="stores-subtitle">Visit us at our locations across Malaysia</p>
+      </div>
+
+      <!-- Filter Negeri (Sebijik Website Rasmi) -->
+      <div class="stores-filter">
+        <button class="filter-btn active" onclick="filterRegion('all', this)">All</button>
+        <button class="filter-btn" onclick="filterRegion('klang-valley', this)">Klang Valley</button>
+        <button class="filter-btn" onclick="filterRegion('johor', this)">Johor</button>
+        <button class="filter-btn" onclick="filterRegion('northern', this)">Northern</button>
+        <button class="filter-btn" onclick="filterRegion('east-coast', this)">East Coast</button>
+        <button class="filter-btn" onclick="filterRegion('putrajaya', this)">Putrajaya</button>
+      </div>
+    </div>
+
+   <!-- GRID KAD LOKASI (16 Cawangan Rasmi KHATAM) -->
+    <div class="stores-grid">
+
+      <!-- 1. Avenue K -->
+      <div class="store-card reveal" data-region="klang-valley">
+        <div class="store-default">
+          <h3>KHATAM Avenue K</h3>
+          <p class="store-address">Lot 3.09, Level 3, Avenue K, 156 Jalan Ampang, 50450 Kuala Lumpur</p>
+          <p class="store-hours">Mon-Sun 10am-10pm</p>
+        </div>
+        <div class="store-hover">
+          <img src="images/stores-klavenue.png" alt="KHATAM Avenue K">
+          <div class="store-hover-overlay">
+            <h3>KHATAM Avenue K</h3>
+            <div class="store-hover-bottom">
+              <span>03-21817012</span>
+              <a href="https://maps.google.com/maps?udm&fvr=1&pvq=Cg0vZy8xMW4zYnowMWQ5IgYKABACGAOJAUlaLbKY8ttR&lqi=ChVraGF0YW0gbWFsbCBhdmVudWUga2xIiYuAr420gIAIWiMQABABEAIYABgCGAMiFWtoYXRhbSBtYWxsIGF2ZW51ZSBrbJIBDmNsb3RoaW5nX3N0b3JlmgFEQ2k5RFFVbFJRVU52WkVOb2RIbGpSamx2VDJwT1RtVnVTbGRXYTNoVlRtcG9NR0V5T1ROWk1qRnZUakZHU2s5SFl4QUKqAQDqASIKIAgKEhxDSUFCSWhESnIzcU8zMmN1OXZYVlVTbXJZTGEw-gEECAAQTA&vet=10CAAQoqAOahcKEwigkYW_5_qYAxUAAAAAHQAAAAAQCg..i&cs=1&um=1&ie=UTF-8&fb=1&gl=my&sa=X&ftid=0x31cc37be62ba12cf:0x51dbf298b22d5a49" target="_blank" rel="noopener noreferrer">Get Directions</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. KL East Mall -->
+      <div class="store-card reveal" data-region="klang-valley">
+        <div class="store-default">
+          <h3>KHATAM KL East Mall</h3>
+          <p class="store-address">G2-39, Ground Floor 2, 823, Jln Lingkaran Tengah 2, KL Timur, 53100 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur</p>
+          <p class="store-hours">Mon-Sun 10am-10pm</p>
+        </div>
+        <div class="store-hover">
+          <img src="images/stores-eastmall.png" alt="KHATAM KL East Mall">
+          <div class="store-hover-overlay">
+            <h3>KHATAM KL East Mall</h3>
+            <div class="store-hover-bottom">
+              <span>03-41623822</span>
+              <a href="https://maps.app.goo.gl/E54qENioqnQn5Ctd7" target="_blank" rel="noopener noreferrer">Get Directions</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. KLGCC Mall -->
+      <div class="store-card reveal" data-region="klang-valley">
+        <div class="store-default">
+          <h3>KHATAM KLGCC Mall</h3>
+          <p class="store-address">Lot 1F-08, First Floor, KLGCC Mall, 10, Jalan 1/70 D, Bukit Kiara, 60000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur</p>
+          <p class="store-hours">Mon-Sun 10am-10pm</p>
+        </div>
+        <div class="store-hover">
+          <img src="images/stores-klgcc.png" alt="KHATAM KLGCC Mall">
+          <div class="store-hover-overlay">
+            <h3>KHATAM KLGCC Mall</h3>
+            <div class="store-hover-bottom">
+              <span>03-20112793</span>
+              <a href="https://maps.app.goo.gl/wnvrn8X1m2zGhZmv7" target="_blank" rel="noopener noreferrer">Get Directions</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. The Curve -->
+      <div class="store-card reveal" data-region="klang-valley">
+        <div class="store-default">
+          <h3>KHATAM The Curve</h3>
+          <p class="store-address">Lot 105 & 106, Level, 1, Jln PJU 7/3, Mutiara Damansara, 47810 Petaling Jaya, Selangor</p>
+          <p class="store-hours">Mon-Sun 10am-10pm</p>
+        </div>
+        <div class="store-hover">
+          <img src="images/stores-thecurve.png" alt="KHATAM The Curve">
+          <div class="store-hover-overlay">
+            <h3>KHATAM The Curve</h3>
+            <div class="store-hover-bottom">
+              <span>03-76604058</span>
+              <a href="https://maps.app.goo.gl/xy48qveguc3qZgHi6" target="_blank" rel="noopener noreferrer">Get Directions</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Central i-City -->
+      <div class="store-card reveal" data-region="klang-valley">
+        <div class="store-default">
+          <h3>KHATAM Central i-City</h3>
+          <p class="store-address">NO. L1-41 & L1-42, 1, Jalan Multimedia, I-city, 40170 Shah Alam, Selangor</p>
+          <p class="store-hours">Mon-Sun 10am-10pm</p>
+        </div>
+        <div class="store-hover">
+          <img src="images/stores-icity.png" alt="KHATAM Central i-City">
+          <div class="store-hover-overlay">
+            <h3>KHATAM Central i-City</h3>
+            <div class="store-hover-bottom">
+              <span>03-55235661</span>
+              <a href="https://maps.app.goo.gl/oMnMaoVe9nRzRzXb6" target="_blank" rel="noopener noreferrer">Get Directions</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. Eco Ardence -->
+      <div class="store-card reveal" data-region="klang-valley">
+        <div class="store-default">
+          <h3>KHATAM Eco Ardence</h3>
+          <p class="store-address">Eco Ardence, No.80-1 First Floor, Jalan CU12/36C, Seksyen U12, 40170 Shah Alam, Selangor</p>
+          <p class="store-hours">Mon-Sun 10am-6pm</p>
+        </div>
+        <div class="store-hover">
+          <img src="images/stores-eco.png" alt="KHATAM Eco Ardence">
+          <div class="store-hover-overlay">
+            <h3>KHATAM Eco Ardence</h3>
+            <div class="store-hover-bottom">
+              <span>03-50332487</span>
+              <a href="https://maps.app.goo.gl/TmGsQwd6gPA4uzk5A" target="_blank" rel="noopener noreferrer">Get Directions</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. Bangi Sentral -->
+      <div class="store-card reveal" data-region="klang-valley">
+        <div class="store-default">
+          <h3>KHATAM Bangi Sentral</h3>
+          <p class="store-address">1-15, 02, Jln Medan Pusat Bandar 7, Seksyen 9, 43650 Bandar Baru Bangi, Selangor</p>
+          <p class="store-hours">Mon-Sun 10am-6pm</p>
+        </div>
+        <div class="store-hover">
+          <img src="images/stores-bangi.png" alt="KHATAM Bangi Sentral">
+          <div class="store-hover-overlay">
+            <h3>KHATAM Bangi Sentral</h3>
+            <div class="store-hover-bottom">
+              <span>03-89200304</span>
+              <a href="https://maps.app.goo.gl/aSjexDQqmEreaZn77" target="_blank" rel="noopener noreferrer">Get Directions</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8. IOI Mall Damansara -->
+      <div class="store-card reveal" data-region="klang-valley">
+        <div class="store-default">
+          <h3>KHATAM IOI Mall Damansara</h3>
+          <p class="store-address">Lot No. 1F-64, IOI Mall Damansara, 2A, Persiaran Surian, Tropicana Indah, 47810 Petaling Jaya, Selangor</p>
+          <p class="store-hours">Mon-Sun 10am-10pm</p>
+        </div>
+        <div class="store-hover">
+          <img src="images/stores-ioi-damansara.png" alt="KHATAM IOI Mall Damansara">
+          <div class="store-hover-overlay">
+            <h3>KHATAM IOI Mall Damansara</h3>
+            <div class="store-hover-bottom">
+              <span>03-5023 5498</span>
+              <a href="https://maps.app.goo.gl/kWcwLdGhuwLy6JSB6" target="_blank" rel="noopener noreferrer">Get Directions</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 9. Angsana Mall -->
+      <div class="store-card reveal" data-region="johor">
+        <div class="store-default">
+          <h3>KHATAM Angsana Mall</h3>
+          <p class="store-address">L3.18 Angsana Johor Bahru Mall, 81200 Johor Bahru, Johor</p>
+          <p class="store-hours">Mon-Sun 10am-10pm</p>
+        </div>
+        <div class="store-hover">
+          <img src="images/stores-angsana.png" alt="KHATAM Angsana Mall">
+          <div class="store-hover-overlay">
+            <h3>KHATAM Angsana Mall</h3>
+            <div class="store-hover-bottom">
+              <span>07-2317566</span>
+              <a href="https://maps.app.goo.gl/N2m43qXzBqyataUi6" target="_blank" rel="noopener noreferrer">Get Directions</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 10. Larkin -->
+      <div class="store-card reveal" data-region="johor">
+        <div class="store-default">
+          <h3>KHATAM Larkin</h3>
+          <p class="store-address">46 (G 2, 2, Jalan Garuda, Larkin Jaya, 80350 Johor Bahru, Johor Darul Ta'zim</p>
+          <p class="store-hours">Mon-Sun 10am-6pm</p>
+        </div>
+        <div class="store-hover">
+          <img src="images/stores-larkin.png" alt="KHATAM Larkin">
+          <div class="store-hover-overlay">
+            <h3>KHATAM Larkin</h3>
+            <div class="store-hover-bottom">
+              <span>07-2070664</span>
+              <a href="https://maps.app.goo.gl/T787cztbXkBG6dfy8" target="_blank" rel="noopener noreferrer">Get Directions</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 11. Warisan Ipoh -->
+      <div class="store-card reveal" data-region="northern">
+        <div class="store-default">
+          <h3>KHATAM Warisan Ipoh</h3>
+          <p class="store-address">16, Jalan Yau Tet Shin, Taman Jubilee, 30300 Ipoh, Perak</p>
+          <p class="store-hours">Mon-Sun 10am-6pm</p>
+        </div>
+        <div class="store-hover">
+          <img src="images/stores-ipoh.png" alt="KHATAM Warisan Ipoh">
+          <div class="store-hover-overlay">
+            <h3>KHATAM Warisan Ipoh</h3>
+            <div class="store-hover-bottom">
+              <span>05-2418588</span>
+              <a href="https://maps.app.goo.gl/fBw71rjv8vJCpWox8" target="_blank" rel="noopener noreferrer">Get Directions</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 12. Warisan Penang -->
+      <div class="store-card reveal" data-region="northern">
+        <div class="store-default">
+          <h3>KHATAM Warisan Penang</h3>
+          <p class="store-address">17, Jalan Transfer, George Town, 10050 George Town, Pulau Pinang</p>
+          <p class="store-hours">Mon-Sun 10am-6pm</p>
+        </div>
+        <div class="store-hover">
+          <img src="images/stores-penang.png" alt="KHATAM Warisan Penang">
+          <div class="store-hover-overlay">
+            <h3>KHATAM Warisan Penang</h3>
+            <div class="store-hover-bottom">
+              <span>04-2290740</span>
+              <a href="https://maps.app.goo.gl/677RTUascYBYqXKR6" target="_blank" rel="noopener noreferrer">Get Directions</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 13. Warisan Kota Bharu -->
+      <div class="store-card reveal" data-region="east-coast">
+        <div class="store-default">
+          <h3>KHATAM Warisan Kota Bharu</h3>
+          <p class="store-address">Ground Floor & First Floor, Jalan Ismail, Bandar Kota Bharu, 15000 Kota Bharu, Kelantan</p>
+          <p class="store-hours">Mon-Sun 10am-6pm</p>
+        </div>
+        <div class="store-hover">
+          <img src="images/stores-kb.png" alt="KHATAM Warisan Kota Bharu">
+          <div class="store-hover-overlay">
+            <h3>KHATAM Warisan Kota Bharu</h3>
+            <div class="store-hover-bottom">
+              <span>09-7405149</span>
+              <a href="https://maps.app.goo.gl/fovoFjuxYfKpYi6t7" target="_blank" rel="noopener noreferrer">Get Directions</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 14. Warisan Kuantan -->
+      <div class="store-card reveal" data-region="east-coast">
+        <div class="store-default">
+          <h3>KHATAM Warisan Kuantan</h3>
+          <p class="store-address">18, Jln Teluk Sisek, 25000 Kuantan, Pahang</p>
+          <p class="store-hours">Mon-Sun 10am-6pm</p>
+        </div>
+        <div class="store-hover">
+          <img src="images/stores-kuantan.png" alt="KHATAM Warisan Kuantan">
+          <div class="store-hover-overlay">
+            <h3>KHATAM Warisan Kuantan</h3>
+            <div class="store-hover-bottom">
+              <span>09-5132283</span>
+              <a href="https://maps.app.goo.gl/xiJ9a2DTcEQVmi4s8" target="_blank" rel="noopener noreferrer">Get Directions</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 15. IOI City Mall Putrajaya -->
+      <div class="store-card reveal" data-region="putrajaya">
+        <div class="store-default">
+          <h3>KHATAM IOI City Mall</h3>
+          <p class="store-address">LG-213, East Wing, IOI City Mall, Lbh IRC, Ioi Resort, 62502 Putrajaya</p>
+          <p class="store-hours">Mon-Sun 10am-10pm</p>
+        </div>
+        <div class="store-hover">
+          <img src="images/stores-ioimall.png" alt="KHATAM IOI City Mall Putrajaya">
+          <div class="store-hover-overlay">
+            <h3>KHATAM IOI City Mall</h3>
+            <div class="store-hover-bottom">
+              <span>03-86807664</span>
+              <a href="https://maps.app.goo.gl/qTzHHSYPKCKUse3v8" target="_blank" rel="noopener noreferrer">Get Directions</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 16. IOI Conezion Putrajaya -->
+      <div class="store-card reveal" data-region="putrajaya">
+        <div class="store-default">
+          <h3>KHATAM IOI Conezion</h3>
+          <p class="store-address">CITY, F-G-02 & F-G-03, BLOCK F CONNECTION COMMERCIAL, Persiaran IRC 3, Ioi Resort, 62502 Putrajaya</p>
+          <p class="store-hours">Mon-Sun 10am-6pm</p>
+        </div>
+        <div class="store-hover">
+          <img src="images/stores-conezion.png" alt="KHATAM IOI Conezion">
+          <div class="store-hover-overlay">
+            <h3>KHATAM IOI Conezion</h3>
+            <div class="store-hover-bottom">
+              <span>03-86806614</span>
+              <a href="https://maps.app.goo.gl/dvydLDM4NEnUfHVf8" target="_blank" rel="noopener noreferrer">Get Directions</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    
+  </section>
+
+  <!-- FOOTER (Seragam dengan about.html & index.html) -->
+  <footer class="footer reveal">
+    <div class="footer-top">
+      <div class="footer-newsletter">
+        <p class="footer-eyebrow">STAY IN TOUCH, YOUR WAY</p>
+        <h3 class="footer-headline">
+          New collections, stories and early access, straight to you, personally.
+        </h3>
+        <p class="footer-desc">Offers, new arrivals and Series launches, sent to your inbox.</p>
+        <form class="footer-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing to KHATAM!');">
+          <input type="email" placeholder="Enter your email" required />
+          <button type="submit">Subscribe</button>
+        </form>
+      </div>
+
+      <div class="footer-links-grid">
+        <div>
+          <h4>ABOUT KHATAM</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="stores.html">Store Locations</a></li>
+            <li><a href="career.html">Career - Join Us!</a></li>
+            <li><a href="experience.html">Khatam Experience</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>CUSTOMER SERVICE</h4>
+          <ul>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>PROJECT AUTHORITY</h4>
+          <p class="footer-meta"><strong>Group:</strong> IMD318 (UiTM)</p>
+          <p class="footer-meta"><strong>Members:</strong> ALISS, SYUHADA, NISA, SYAZWANI, DAYANA, DILA</p>
+          <p class="footer-meta"><strong>Created:</strong> 10 Dec 2026</p>
+          <p class="footer-meta"><strong>Updated:</strong> 12 Dec 2026</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-bottom-inner">
+        <div class="footer-brand-bottom">KHATAM<sup>®</sup></div>
+        <div class="footer-socials">
+          <a href="https://www.facebook.com/people/Khatam/61553653511505/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/khatamkl/?hl=en" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+          </a>
+          <a href="https://www.youtube.com/@khatamkl" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.56A3.02 3.02 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.56 9.38.56 9.38.56s7.5 0 9.38-.56a3.02 3.02 0 0 0 2.12-2.14A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.75 15.5v-7l6.25 3.5-6.25 3.5z"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@khatamkl" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.73a8.19 8.19 0 0 0 4.76 1.52v-3.4a4.85 4.85 0 0 1-1-.16z"/></svg>
+          </a>
+          <a href="https://x.com/khatamkl" target="_blank" rel="noopener noreferrer" aria-label="X">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+        </div>
+        <div class="footer-copy">
+          <p>&copy; 2026 KHATAM<sup>®</sup></p>
+          <p class="footer-sub">IMD318 Group Project • Educational Purposes</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+  
+<script src="js/search.js"></script>
+  <script>
+    // Filter ikut Negeri
+    function filterRegion(region, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('.store-card').forEach(card => {
+        if (region === 'all' || card.getAttribute('data-region') === region) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // Search bar cawangan
+    function toggleSearch() {
+      document.getElementById('searchBar').classList.toggle('hidden');
+      document.getElementById('searchInput').focus();
+    }
+    
+
+    // Aksesibiliti
+    let currentFontSize = 16;
+    function resizeText(change) {
+      currentFontSize += change;
+      document.documentElement.style.fontSize = currentFontSize + 'px';
+    }
+    function toggleContrast() { document.body.classList.toggle('high-contrast'); }
+    function toggleTextOnly() { document.body.classList.toggle('text-only'); }
+
+    // Animasi Scroll Reveal untuk Stores Page
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('active');
+    }
+  });
+}, { threshold: 0.1 });
+
+reveals.forEach(el => observer.observe(el));
+
+  </script>
+
+</body>
+</html>
