@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Staff Portal Login — KHATAM</title>
+  <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .login-page-wrap {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #faf7f4;
+      padding: 24px;
+    }
+
+    .login-card {
+      background-color: #ffffff;
+      border: 1px solid #e6e0da;
+      border-top: 4px solid #3b1e21;
+      max-width: 420px;
+      width: 100%;
+      padding: 40px 32px;
+      text-align: center;
+      box-shadow: 0 10px 28px rgba(36, 14, 16, 0.08);
+    }
+
+    .login-card img {
+      height: 48px;
+      margin: 0 auto 12px;
+      display: block;
+    }
+
+    .login-eyebrow {
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      color: #6b4e51;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .login-card h1 {
+      font-family: 'Montserrat', sans-serif !important;
+      font-size: 1.5rem;
+      color: #240e10;
+      margin: 0 0 24px;
+    }
+
+    .login-card .form-group {
+      text-align: left;
+      margin-bottom: 16px;
+    }
+
+    .login-btn {
+      width: 100%;
+      background-color: #3b1e21;
+      color: #ffffff;
+      border: none;
+      padding: 13px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background-color 0.25s ease;
+    }
+
+    .login-btn:hover {
+      background-color: #240e10;
+    }
+
+    .login-note {
+      font-size: 0.75rem;
+      color: #777;
+      margin-top: 16px;
+      background-color: #f4efe9;
+      padding: 10px;
+      border-radius: 4px;
+    }
+
+    .login-status {
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-top: 14px;
+      min-height: 20px;
+    }
+
+    .back-home {
+      display: inline-block;
+      margin-top: 18px;
+      font-size: 0.78rem;
+      color: #3b1e21;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="login-page-wrap">
+    <div class="login-card">
+      <img src="images/logo-khatam.png" alt="KHATAM Logo">
+      <p class="login-eyebrow">INTERNAL PORTAL (DEMO)</p>
+      <h1>Staff & Admin Login</h1>
+
+      <form onsubmit="handleAdminLogin(event)">
+        <div class="form-group">
+          <label for="adminUser">Username</label>
+          <input type="text" id="adminUser" placeholder="Enter username" required>
+        </div>
+        <div class="form-group">
+          <label for="adminPass">Password</label>
+          <input type="password" id="adminPass" placeholder="Enter password" required>
+        </div>
+        <button type="submit" class="login-btn">Sign In</button>
+      </form>
+
+      <p id="loginStatus" class="login-status"></p>
+
+      <div class="login-note">
+        <strong>Demo Credentials:</strong> Username: <code>admin</code> | Password: <code>khatam2026</code>
+      </div>
+
+      <a href="index.html" class="back-home">← Back to Main Website</a>
+    </div>
+  </main>
+
+  <script>
+    function handleAdminLogin(event) {
+      event.preventDefault();
+      const user = document.getElementById('adminUser').value.trim();
+      const pass = document.getElementById('adminPass').value.trim();
+      const status = document.getElementById('loginStatus');
+
+      if (user === 'admin' && pass === 'khatam2026') {
+        status.style.color = '#1b5e20';
+        status.textContent = '✓ Login successful! Redirecting to home...';
+        setTimeout(() => {
+          window.location.href = 'index.html';
+        }, 1200);
+      } else {
+        status.style.color = '#9e1c24';
+        status.textContent = '✕ Invalid username or password. Please try again.';
+      }
+    }
+  </script>
+</body>
+</html>
